@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Nesite | Anonymous Aura</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%235865f2'/%3E%3Ccircle cx='35' cy='40' r='8' fill='%23ffffff'/%3E%3Ccircle cx='65' cy='40' r='8' fill='%23ffffff'/%3E%3Cpath d='M30 65 Q50 80 70 65' stroke='%23ffffff' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+        
+        /* Base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #1e1f22; 
+            color: #dbdee1; 
+            margin: 0; 
+            height: 100vh; 
+            display: flex; 
+            overflow: hidden; 
+        }
+        
+        /* Border colors */
+        .border-\[\#1e1f22\] { border-color: #1e1f22; }
+        .border-\[\#3f4147\] { border-color: #3f4147; }
+        .border-\[\#5865f2\] { border-color: #5865f2; }
+        
+        /* Background colors */
+        .bg-\[\#1e1f22\] { background-color: #1e1f22; }
+        .bg-\[\#2b2d31\] { background-color: #2b2d31; }
+        .bg-\[\#232428\] { background-color: #232428; }
+        .bg-\[\#313338\] { background-color: #313338; }
+        .bg-\[\#383a40\] { background-color: #383a40; }
+        
+        /* Text colors */
+        .text-\[\#faa61a\] { color: #faa61a; }
+        
+        /* Sidebar */
+        .sidebar { 
+            background-color: #2b2d31; 
+            width: 260px; 
+            flex-shrink: 0; 
+            display: flex; 
+            flex-direction: column; 
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .main-content { 
+            flex-grow: 1; 
+            display: flex; 
+            flex-direction: column; 
+            min-width: 0; 
+            background-color: #313338; 
+        }
+        
+        .content-scroll { 
+            flex: 1; 
+            overflow-y: auto; 
+            scroll-behavior: smooth; 
+            -webkit-overflow-scrolling: touch;
+            padding: 16px;
+        }
+        
+        /* Navigation items */
+        .nav-item { 
+            padding: 12px; 
+            margin: 4px 8px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            color: #949ba4; 
+            transition: 0.2s; 
+            white-space: nowrap;
+        }
+        
+        .nav-item:hover { 
+            background-color: #35373c; 
+            color: #dbdee1; 
+        }
+        
+        .nav-item.active { 
+            background-color: #404249; 
+            color: #fff; 
+            font-weight: 600; 
+        }
+        
+        /* Aura bar */
+        .aura-bar { 
+            background: #1a1a1a; 
+            height: 10px; 
+            border-radius: 5px; 
+            overflow: hidden; 
+            border: 1px solid #3f4147; 
+        }
+        
+        .aura-fill { 
+            background: linear-gradient(90deg, #5865f2, #9b87f5); 
+            height: 100%; 
+            transition: width 0.6s ease; 
+            box-shadow: 0 0 12px #5865f2; 
+        }
+        
+        /* Duel card */
+        .duel-card { 
+            background: #2b2d31; 
+            border: 1px solid #3f4147; 
+            border-radius: 20px; 
+            padding: 20px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            width: 100%; 
+            max-width: 280px; 
+            text-align: center; 
+            position: relative; 
+            overflow: hidden; 
+            margin: 10px auto;
+        }
+        
+        .duel-card:hover { 
+            border-color: #5865f2; 
+            transform: scale(1.02); 
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.3); 
+        }
+        
+        /* Leaderboard */
+        .lb-header { 
+            background: #313338; 
+            border-bottom: 1px solid #1e1f22; 
+            padding: 16px 20px; 
+            font-size: 16px; 
+            font-weight: 600; 
+            color: #f2f3f5; 
+        }
+        
+        .lb-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            padding: 12px 20px; 
+            transition: background 0.15s; 
+            color: #b5bac1; 
+        }
+        
+        .lb-row:hover { 
+            background: #2e3035; 
+        }
+        
+        .lb-rank { 
+            width: 28px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            color: #80848e; 
+        }
+        
+        .lb-rank.gold { color: #faa61a; }
+        .lb-rank.silver { color: #b9bbbe; }
+        .lb-rank.bronze { color: #cd7f32; }
+        
+        .lb-avatar { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            background: #5865f2; 
+            color: #fff; 
+            font-weight: 700; 
+            font-size: 16px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            flex-shrink: 0; 
+        }
+        
+        .lb-name { 
+            font-weight: 500; 
+            color: #f2f3f5; 
+            font-size: 15px; 
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .lb-elo { 
+            margin-left: auto; 
+            font-weight: 600; 
+            color: #5865f2; 
+            font-size: 14px; 
+            white-space: nowrap;
+        }
+        
+        /* Mobile sidebar */
+        @media (max-width: 768px) { 
+            .sidebar { 
+                width: 70px; 
+            } 
+            .sidebar span { 
+                display: none; 
+            }
+            .nav-item {
+                justify-content: center;
+                padding: 12px 0;
+            }
+            .nav-item i {
+                margin-right: 0 !important;
+                font-size: 20px;
+            }
+            .content-scroll {
+                padding: 12px;
+            }
+        }
+        
+        /* Chat message styles */
+        .message-wrapper { 
+            display: flex; 
+            margin-bottom: 12px; 
+            animation: fadeIn 0.3s; 
+            width: 100%;
+        }
+        
+        .message-wrapper.own { 
+            justify-content: flex-end; 
+        }
+        
+        .message-bubble { 
+            max-width: 85%; 
+            padding: 10px 16px; 
+            border-radius: 18px; 
+            position: relative; 
+            word-wrap: break-word; 
+        }
+        
+        @media (min-width: 640px) {
+            .message-bubble {
+                max-width: 70%;
+            }
+        }
+        
+        .message-bubble.own { 
+            background-color: #5865f2; 
+            color: white; 
+            border-bottom-right-radius: 4px; 
+        }
+        
+        .message-bubble.other { 
+            background-color: #2b2d31; 
+            color: #dbdee1; 
+            border-bottom-left-radius: 4px; 
+            border: 1px solid #3f4147; 
+        }
+        
+        .message-sender { 
+            font-size: 12px; 
+            font-weight: 600; 
+            margin-bottom: 4px; 
+            color: #b5bac1; 
+        }
+        
+        .message-time { 
+            font-size: 10px; 
+            opacity: 0.7; 
+            margin-top: 4px; 
+            text-align: right; 
+        }
+        
+        /* Special message styles */
+        .message-bubble.confession { 
+            background: linear-gradient(135deg, #2a1e3c, #1a1f35); 
+            border: 1px solid #9b87f5; 
+            box-shadow: 0 0 15px rgba(155, 135, 245, 0.3);
+        }
+        
+        .message-bubble.meme { 
+            background: linear-gradient(135deg, #1e3c2a, #1a351f); 
+            border: 1px solid #87f59b; 
+            box-shadow: 0 0 15px rgba(135, 245, 155, 0.3);
+        }
+        
+        .special-tag {
+            display: inline-block;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-right: 8px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        
+        .confession-tag {
+            background: linear-gradient(90deg, #ff6b6b, #feca57);
+            animation: glow 2s infinite;
+        }
+        
+        .meme-tag {
+            background: linear-gradient(90deg, #6bff6b, #57cafe);
+            animation: glow-green 2s infinite;
+        }
+        
+        /* Meme card styles */
+        .meme-card, .confession-card {
+            background: linear-gradient(135deg, #2b2d31, #232428);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            border: 1px solid transparent;
+        }
+        
+        .meme-card {
+            border-color: #87f59b;
+        }
+        
+        .confession-card {
+            border-color: #9b87f5;
+        }
+        
+        .meme-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(135, 245, 155, 0.2);
+        }
+        
+        .confession-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(155, 135, 245, 0.2);
+        }
+        
+        .meme-card::before {
+            content: '😂';
+            position: absolute;
+            right: 15px;
+            bottom: 10px;
+            opacity: 0.1;
+            font-size: 40px;
+            transform: rotate(-10deg);
+            pointer-events: none;
+        }
+        
+        .confession-card::before {
+            content: '🙏';
+            position: absolute;
+            right: 15px;
+            bottom: 10px;
+            opacity: 0.1;
+            font-size: 40px;
+            transform: rotate(-10deg);
+            pointer-events: none;
+        }
+        
+        .meme-header, .confession-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .meme-avatar, .confession-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .meme-avatar {
+            background: linear-gradient(135deg, #87f59b, #57cafe);
+        }
+        
+        .confession-avatar {
+            background: linear-gradient(135deg, #9b87f5, #feca57);
+        }
+        
+        .meme-meta, .confession-meta {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .meme-author {
+            font-weight: 600;
+            color: #87f59b;
+            font-size: 14px;
+            word-break: break-word;
+        }
+        
+        .confession-author {
+            font-weight: 600;
+            color: #9b87f5;
+            font-size: 14px;
+            word-break: break-word;
+        }
+        
+        .meme-time, .confession-time {
+            font-size: 11px;
+            color: #80848e;
+        }
+        
+        .meme-content, .confession-content {
+            margin-top: 12px;
+            padding-left: 10px;
+        }
+        
+        .meme-image, .confession-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            object-fit: contain;
+            background: #1e1f22;
+        }
+        
+        .meme-image:hover, .confession-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .meme-video, .confession-video {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            background: #1e1f22;
+        }
+        
+        .meme-caption, .confession-caption {
+            margin-top: 8px;
+            color: #f2f3f5;
+            font-size: 14px;
+            word-break: break-word;
+        }
+        
+        /* Vote buttons */
+        .vote-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #3f4147;
+        }
+        
+        .vote-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .vote-btn.yay {
+            background: #2b5e2b;
+            color: #87f59b;
+        }
+        
+        .vote-btn.yay:hover {
+            background: #3a7a3a;
+            transform: scale(1.05);
+        }
+        
+        .vote-btn.yay.voted {
+            background: #87f59b;
+            color: #1e3c2a;
+            cursor: default;
+        }
+        
+        .vote-btn.nay {
+            background: #5e2b2b;
+            color: #ff6b6b;
+        }
+        
+        .vote-btn.nay:hover {
+            background: #7a3a3a;
+            transform: scale(1.05);
+        }
+        
+        .vote-btn.nay.voted {
+            background: #ff6b6b;
+            color: #3c2a2a;
+            cursor: default;
+        }
+        
+        .vote-count {
+            font-size: 14px;
+            color: #b5bac1;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .vote-count i {
+            font-size: 12px;
+        }
+        
+        .vote-stats {
+            display: flex;
+            gap: 16px;
+            margin-left: auto;
+        }
+        
+        /* Upload area */
+        .upload-area {
+            background: #2b2d31;
+            border: 2px dashed #87f59b;
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .upload-area:hover {
+            background: #35373c;
+            border-color: #57cafe;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-preview-container {
+            margin-top: 15px;
+            max-width: 100%;
+        }
+        
+        .upload-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        /* Caption container */
+        #caption-container {
+            background: #2b2d31;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #87f59b;
+        }
+        
+        /* Modal for preview */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1001;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        @keyframes glow { 
+            0% { box-shadow: 0 0 5px #ff6b6b; } 
+            50% { box-shadow: 0 0 15px #feca57; } 
+            100% { box-shadow: 0 0 5px #ff6b6b; } 
+        }
+        
+        @keyframes glow-green { 
+            0% { box-shadow: 0 0 5px #6bff6b; } 
+            50% { box-shadow: 0 0 15px #57cafe; } 
+            100% { box-shadow: 0 0 5px #6bff6b; } 
+        }
+        
+        /* Aura duel title */
+        .aura-title { 
+            font-size: 18px; 
+            font-weight: 800; 
+            color: #5865f2; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-bottom: 16px;
+            text-shadow: 0 0 10px #5865f2;
+        }
+        
+        .vs-divider { 
+            font-size: 24px; 
+            font-weight: 900; 
+            color: #5865f2; 
+            text-shadow: 0 0 10px #5865f2; 
+            animation: pulse 2s infinite;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        @keyframes pulse { 
+            0% { opacity: 0.7; } 
+            50% { opacity: 1; transform: scale(1.1); } 
+            100% { opacity: 0.7; } 
+        }
+
+        /* Page headers */
+        .page-header {
+            background: linear-gradient(135deg, #2a1e3c, #1e1f22);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid;
+        }
+        
+        @media (min-width: 640px) {
+            .page-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+        
+        .confessions-header {
+            border-color: #9b87f5;
+        }
+        
+        .memes-header {
+            border-color: #87f59b;
+        }
+        
+        .page-title {
+            font-size: 22px;
+            font-weight: 900;
+            word-break: break-word;
+        }
+        
+        .confessions-header .page-title {
+            background: linear-gradient(90deg, #9b87f5, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .memes-header .page-title {
+            background: linear-gradient(90deg, #87f59b, #57cafe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .page-stats {
+            background: #2b2d31;
+            border-radius: 30px;
+            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            border: 1px solid;
+        }
+        
+        .confessions-header .page-stats {
+            border-color: #9b87f5;
+        }
+        
+        .memes-header .page-stats {
+            border-color: #87f59b;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: #87f59b;
+            color: black;
+            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #57cafe;
+            transform: scale(1.02);
+        }
+        
+        .btn-secondary {
+            background: #383a40;
+            color: white;
+            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .btn-secondary:hover {
+            background: #4a4c52;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: #2b2d31;
+            border-radius: 16px;
+            border: 1px solid #3f4147;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .empty-state-text {
+            color: #80848e;
+            font-size: 14px;
+        }
+        
+        .empty-state-subtext {
+            color: #5a5e66;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="h-14 flex items-center px-4 font-black text-white italic text-xl border-b border-[#1e1f22]">NESITE</div>
+        <div class="flex-1 py-4">
+            <div onclick="switchView('chat')" id="btn-chat" class="nav-item active flex items-center"><i class="fas fa-comment-alt mr-3"></i><span>Chat</span></div>
+            <div onclick="switchView('confessions')" id="btn-confessions" class="nav-item flex items-center"><i class="fas fa-heart mr-3"></i><span>Confessions</span></div>
+            <div onclick="switchView('memes')" id="btn-memes" class="nav-item flex items-center"><i class="fas fa-laugh-squint mr-3"></i><span>Memes</span></div>
+            <div onclick="switchView('duel')" id="btn-duel" class="nav-item flex items-center"><i class="fas fa-bolt mr-3"></i><span>Aura Duel</span></div>
+            <div onclick="switchView('leaderboard')" id="btn-leaderboard" class="nav-item flex items-center"><i class="fas fa-trophy mr-3"></i><span>Ranks</span></div>
+        </div>
+        <div class="p-4 bg-[#232428] text-[10px] font-bold text-gray-500 uppercase text-center">Anonymous Session</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="h-14 border-b border-[#1e1f22] flex items-center px-4 sm:px-6 justify-between gap-2">
+            <div class="font-bold text-white uppercase tracking-widest text-xs truncate" id="header-title">Global Chat</div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <span id="supabase-status" class="text-[10px] text-gray-500 hidden sm:inline" title="Backend connection">—</span>
+                <i class="fas fa-circle text-green-500 text-[8px] animate-pulse"></i>
+            </div>
+        </header>
+
+        <section id="view-chat" class="flex-1 flex flex-col overflow-hidden">
+            <div id="chat-box" class="content-scroll space-y-2"></div>
+            <div class="p-3 sm:p-4 border-t border-[#1e1f22]">
+                <input type="text" id="chat-input" onkeypress="sendChat(event)" placeholder="Say something... (#confessions or #meme for special)" class="w-full bg-[#383a40] rounded-xl p-3 sm:p-4 outline-none text-white border border-transparent focus:border-[#5865f2] text-sm sm:text-base">
+            </div>
+        </section>
+
+        <section id="view-confessions" class="content-scroll hidden">
+            <div class="max-w-3xl mx-auto">
+                <div class="page-header confessions-header">
+                    <div>
+                        <div class="page-title">🙏 CONFESSIONS 🙏</div>
+                        <div class="text-xs text-gray-400 mt-2">Anonymous secrets shared with the world</div>
+                    </div>
+                    <div class="page-stats">
+                        <i class="fas fa-heart text-[#ff6b6b]"></i>
+                        <span id="confession-count">0</span> confessions
+                    </div>
+                </div>
+                <div id="confessions-list" class="space-y-4">
+                    <!-- Confessions will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="view-memes" class="content-scroll hidden">
+            <div class="max-w-3xl mx-auto">
+                <div class="page-header memes-header">
+                    <div>
+                        <div class="page-title">😂 MEMES 😂</div>
+                        <div class="text-xs text-gray-400 mt-2">Share your funniest memes anonymously</div>
+                    </div>
+                    <div class="page-stats">
+                        <i class="fas fa-laugh-squint text-[#87f59b]"></i>
+                        <span id="meme-count">0</span> memes
+                    </div>
+                </div>
+                
+                <!-- Upload Area -->
+                <div id="upload-area" class="upload-area" onclick="document.getElementById('file-input').click()">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-[#87f59b] mb-2"></i>
+                    <div class="font-bold text-[#87f59b]">Click to upload a meme</div>
+                    <div class="text-xs text-gray-400 mt-1">Supports images and videos (max 5MB)</div>
+                    <input type="file" id="file-input" class="file-input" accept="image/*,video/*" onchange="handleFileSelect(event)">
+                    <div id="upload-preview-container" class="upload-preview-container"></div>
+                </div>
+
+                <!-- Meme Caption Input -->
+                <div id="caption-container" class="hidden">
+                    <input type="text" id="meme-caption" placeholder="Add a funny caption... (optional)" class="w-full bg-[#383a40] rounded-xl p-3 outline-none text-white border border-[#87f59b] focus:border-[#57cafe] text-sm">
+                    <div class="button-group">
+                        <button onclick="uploadMeme()" class="btn-primary"><i class="fas fa-upload mr-2"></i>Upload Meme</button>
+                        <button onclick="cancelUpload()" class="btn-secondary"><i class="fas fa-times mr-2"></i>Cancel</button>
+                    </div>
+                </div>
+
+                <div id="memes-list" class="space-y-4">
+                    <!-- Memes will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="view-duel" class="content-scroll hidden">
+            <div class="text-center mb-6">
+                <div class="aura-title">WHO HAS MORE AURA?</div>
+                <div class="text-xs text-gray-400">Click on your choice to vote</div>
+            </div>
+            <div id="duel-wrap" class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <!-- Duel cards will be loaded here -->
+            </div>
+        </section>
+
+        <section id="view-leaderboard" class="content-scroll hidden">
+            <div class="max-w-xl mx-auto bg-[#2b2d31] rounded-xl border border-[#1e1f22] overflow-hidden shadow-xl">
+                <div class="lb-header flex items-center gap-2">
+                    <i class="fas fa-trophy text-[#faa61a]"></i>
+                    Leaderboard
+                </div>
+                <div id="rank-list" class="divide-y divide-[#1e1f22]">
+                    <!-- Leaderboard will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Image/Video Preview Modal -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <button class="modal-close">&times;</button>
+        <img id="modal-image" class="modal-content" style="display: none;">
+        <video id="modal-video" class="modal-content" controls style="display: none;"></video>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // SUPABASE configuration
+        const SUPABASE_URL = 'https://xmsbxfykjiitnoxmvvup.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhtc2J4ZnlramlpdG5veG12dnVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEyNjM2NTcsImV4cCI6MjA4NjgzOTY1N30.eer8rgRE-BAPJjfmyS86dOrzB34J-7kbUeTBpYEuxgU';
+        
+        // Initialize Supabase client
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // DATA
+        const defaultProfiles = [
+            { name: 'Deeptanshu', elo: 80 },
+            { name: 'Sayan', elo: 65 },
+            { name: 'Varun', elo: 50 },
+            { name: 'Ayan', elo: 55 }
+        ];
+        const defaultMessages = [{ user: 'System', text: 'Welcome. Chat is active and anonymous.', time: 'Now' }];
+        
+        // Upload state
+        let selectedFile = null;
+        let selectedFileType = null;
+        let selectedFilePreview = null;
+        
+        // Initialize state
+        let state = (function () {
+            try {
+                const s = JSON.parse(localStorage.getItem('nesite_anon') || '{}');
+                if (!Array.isArray(s.profiles)) s.profiles = defaultProfiles;
+                if (!Array.isArray(s.messages)) s.messages = defaultMessages;
+                
+                // Initialize votes if not exists
+                if (!s.votes) s.votes = {};
+                if (!s.memeStats) s.memeStats = {};
+                
+                return s;
+            } catch (_) {
+                return { 
+                    profiles: defaultProfiles.slice(), 
+                    messages: defaultMessages.slice(),
+                    votes: {},
+                    memeStats: {}
+                };
+            }
+        })();
+
+        function save() {
+            try { localStorage.setItem('nesite_anon', JSON.stringify(state)); } catch (_) {}
+        }
+
+        // Persistent anonymous ID
+        function getMyAnonId() {
+            let id = null;
+            try { id = localStorage.getItem('nesite_anon_id'); } catch (_) {}
+            if (!id) {
+                id = String(1000 + Math.floor(Math.random() * 9000));
+                try { localStorage.setItem('nesite_anon_id', id); } catch (_) {}
+            }
+            return id;
+        }
+        const myAnonLabel = 'Anon#' + getMyAnonId();
+
+        // Status update
+        function setSupabaseStatus(text, ok) {
+            const el = document.getElementById('supabase-status');
+            if (!el) return;
+            el.textContent = text;
+            el.className = 'text-[10px] ' + (ok ? 'text-green-500' : 'text-yellow-500');
+        }
+
+        // Check message type
+        function isConfession(text) {
+            return text && text.toLowerCase().includes('#confessions');
+        }
+
+        function isMeme(text) {
+            return text && text.toLowerCase().includes('#meme');
+        }
+
+        // Extract media from text (format: #meme|TYPE|BASE64|CAPTION)
+        function extractMediaFromText(text) {
+            if (!text || !text.startsWith('#meme|')) return null;
+            
+            const parts = text.split('|');
+            if (parts.length < 4) return null;
+            
+            return {
+                type: parts[1],
+                data: parts[2],
+                caption: parts.slice(3).join('|').replace(/#meme/g, '')
+            };
+        }
+
+        // Create meme text with embedded media
+        function createMemeText(type, base64Data, caption) {
+            const cleanCaption = caption ? caption.replace(/#meme/g, '').trim() : '';
+            return `#meme|${type}|${base64Data}|${cleanCaption}`;
+        }
+
+        // Clean text for display
+        function cleanSpecialText(text) {
+            if (!text) return '';
+            if (text.startsWith('#meme|')) {
+                const media = extractMediaFromText(text);
+                return media ? media.caption : '';
+            }
+            return text.replace(/#confessions|#meme/gi, '').trim();
+        }
+
+        // Get unique ID for a message
+        function getMessageId(message) {
+            return message.user + '_' + message.time + '_' + (message.text || '').substring(0, 20);
+        }
+
+        // Vote on meme
+        function voteMeme(messageId, voteType) {
+            if (!state.votes) state.votes = {};
+            if (!state.memeStats) state.memeStats = {};
+            
+            const userId = getMyAnonId();
+            const voteKey = `${messageId}_${userId}`;
+            
+            // Check if already voted
+            if (state.votes[voteKey]) {
+                alert('You have already voted on this meme!');
+                return;
+            }
+            
+            // Record vote
+            state.votes[voteKey] = voteType;
+            
+            // Update meme stats
+            if (!state.memeStats[messageId]) {
+                state.memeStats[messageId] = { yay: 0, nay: 0 };
+            }
+            
+            state.memeStats[messageId][voteType]++;
+            save();
+            
+            // Re-render memes
+            renderMemes();
+        }
+
+        // Calculate meme score
+        function getMemeScore(stats) {
+            if (!stats) return 0;
+            return (stats.yay || 0) - (stats.nay || 0);
+        }
+
+        // Load from Supabase
+        async function loadFromSupabase() {
+            if (window.location.protocol === 'file:') {
+                setSupabaseStatus('⚠️ Use Live Server', false);
+                return;
+            }
+
+            try {
+                setSupabaseStatus('Connecting...', false);
+                
+                // Detect columns
+                const { data: sampleData } = await supabaseClient
+                    .from('messages')
+                    .select('*')
+                    .limit(1);
+                
+                let userColumn = 'username';
+                let textColumns = [];
+                
+                if (sampleData && sampleData.length > 0) {
+                    const firstMsg = sampleData[0];
+                    if (firstMsg.hasOwnProperty('username')) userColumn = 'username';
+                    else if (firstMsg.hasOwnProperty('user')) userColumn = 'user';
+                    
+                    if (firstMsg.hasOwnProperty('body')) textColumns.push('body');
+                    if (firstMsg.hasOwnProperty('content')) textColumns.push('content');
+                    if (firstMsg.hasOwnProperty('message')) textColumns.push('message');
+                    if (firstMsg.hasOwnProperty('text')) textColumns.push('text');
+                }
+                
+                if (textColumns.length === 0) {
+                    textColumns = ['body', 'content'];
+                }
+                
+                window.userColumn = userColumn;
+                window.textColumns = textColumns;
+                
+                console.log('Using columns:', { userColumn, textColumns });
+                setSupabaseStatus(`✅ Connected`, true);
+
+                // Fetch profiles
+                const { data: profilesData } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .order('elo', { ascending: false });
+
+                if (profilesData && profilesData.length > 0) {
+                    state.profiles = profilesData.map(p => ({ id: p.id, name: p.name, elo: p.elo }));
+                } else {
+                    await seedProfiles();
+                }
+
+                // Fetch messages
+                const { data: messagesData } = await supabaseClient
+                    .from('messages')
+                    .select('*')
+                    .order('created_at', { ascending: true });
+
+                if (messagesData && messagesData.length > 0) {
+                    state.messages = messagesData.map(m => {
+                        let text = '';
+                        for (let col of textColumns) {
+                            if (m[col]) {
+                                text = m[col];
+                                break;
+                            }
+                        }
+                        return {
+                            user: m[userColumn] || '?',
+                            text: text,
+                            time: m.created_at ? new Date(m.created_at).toLocaleTimeString() : '',
+                            raw: m
+                        };
+                    });
+                }
+
+                save();
+                startMessagePolling();
+                
+                const currentView = document.querySelector('section:not(.hidden)')?.id?.replace('view-', '') || 'chat';
+                if (currentView === 'chat') renderChat();
+                else if (currentView === 'confessions') renderConfessions();
+                else if (currentView === 'memes') renderMemes();
+                else if (currentView === 'duel') renderDuel();
+                else if (currentView === 'leaderboard') renderLeaderboard();
+
+            } catch (e) {
+                console.error('Load failed:', e);
+                setSupabaseStatus('❌ Error', false);
+            }
+        }
+
+        async function seedProfiles() {
+            try {
+                await supabaseClient
+                    .from('profiles')
+                    .upsert(defaultProfiles.map(p => ({ name: p.name, elo: p.elo })), 
+                           { onConflict: 'name' });
+
+                const { data } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .order('elo', { ascending: false });
+
+                if (data && data.length > 0) {
+                    state.profiles = data.map(p => ({ id: p.id, name: p.name, elo: p.elo }));
+                }
+            } catch (e) {
+                console.error('Seed failed:', e);
+            }
+        }
+
+        // Navigation
+        const headerTitles = { 
+            chat: 'Global Chat', 
+            confessions: '🙏 Confessions', 
+            memes: '😂 Memes',
+            duel: '⚡ Aura Duel', 
+            leaderboard: 'Ranks' 
+        };
+        
+        function switchView(v) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('view-' + v).classList.remove('hidden');
+            document.getElementById('btn-' + v).classList.add('active');
+            document.getElementById('header-title').innerText = headerTitles[v] || v;
+            
+            if (v === 'chat') renderChat();
+            else if (v === 'confessions') renderConfessions();
+            else if (v === 'memes') renderMemes();
+            else if (v === 'duel') renderDuel();
+            else if (v === 'leaderboard') renderLeaderboard();
+        }
+
+        // Polling for messages
+        let pollTimer = null;
+        function startMessagePolling() {
+            if (pollTimer) clearInterval(pollTimer);
+            pollTimer = setInterval(async function () {
+                try {
+                    const userColumn = window.userColumn || 'username';
+                    const textColumns = window.textColumns || ['body', 'content'];
+                    
+                    const { data } = await supabaseClient
+                        .from('messages')
+                        .select('*')
+                        .order('created_at', { ascending: true });
+
+                    if (data && data.length > 0) {
+                        const newMessages = data.map(m => {
+                            let text = '';
+                            for (let col of textColumns) {
+                                if (m[col]) {
+                                    text = m[col];
+                                    break;
+                                }
+                            }
+                            return {
+                                user: m[userColumn] || '?',
+                                text: text,
+                                time: m.created_at ? new Date(m.created_at).toLocaleTimeString() : '',
+                                raw: m
+                            };
+                        });
+                        
+                        if (JSON.stringify(state.messages) !== JSON.stringify(newMessages)) {
+                            state.messages = newMessages;
+                            save();
+                            
+                            const currentView = document.querySelector('section:not(.hidden)')?.id?.replace('view-', '');
+                            if (currentView === 'chat') renderChat();
+                            else if (currentView === 'confessions') renderConfessions();
+                            else if (currentView === 'memes') renderMemes();
+                        }
+                    }
+                } catch (_) {}
+            }, 3000);
+        }
+
+        // Chat render
+        function renderChat() {
+            const box = document.getElementById('chat-box');
+            if (!box) return;
+            
+            const messages = Array.isArray(state.messages) ? state.messages : defaultMessages;
+            
+            box.innerHTML = messages.map(m => {
+                const isOwn = m.user === myAnonLabel;
+                const isConfessionMsg = isConfession(m.text);
+                const isMemeMsg = isMeme(m.text);
+                const media = extractMediaFromText(m.text);
+                
+                let specialClass = '';
+                let tagHtml = '';
+                
+                if (isConfessionMsg) {
+                    specialClass = 'confession';
+                    tagHtml = '<span class="special-tag confession-tag"><i class="fas fa-heart mr-1"></i>CONFESSION</span>';
+                } else if (isMemeMsg) {
+                    specialClass = 'meme';
+                    tagHtml = '<span class="special-tag meme-tag"><i class="fas fa-laugh-squint mr-1"></i>MEME</span>';
+                }
+                
+                const displayText = cleanSpecialText(m.text);
+                
+                return `
+                    <div class="message-wrapper ${isOwn ? 'own' : ''}">
+                        <div class="message-bubble ${isOwn ? 'own' : 'other'} ${specialClass}">
+                            ${!isOwn ? `<div class="message-sender">${m.user}</div>` : ''}
+                            ${tagHtml}
+                            ${media ? (media.type === 'image' ? 
+                                `<img src="${media.data}" class="max-w-full max-h-48 rounded-lg mt-2 cursor-pointer" onclick="openModal('${media.data}', 'image')">` :
+                                `<video src="${media.data}" controls class="max-w-full max-h-48 rounded-lg mt-2"></video>`
+                            ) : ''}
+                            <div class="break-words">${displayText}</div>
+                            <div class="message-time">${m.time || 'just now'}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // Confessions render
+        function renderConfessions() {
+            const list = document.getElementById('confessions-list');
+            const countEl = document.getElementById('confession-count');
+            if (!list || !countEl) return;
+            
+            const messages = Array.isArray(state.messages) ? state.messages : [];
+            const confessions = messages.filter(m => isConfession(m.text) && !isMeme(m.text));
+            
+            countEl.textContent = confessions.length;
+            
+            if (confessions.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🙏</div>
+                        <div class="empty-state-text">No confessions yet</div>
+                        <div class="empty-state-subtext">Add #confessions to your message to share a secret</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            const sorted = [...confessions].reverse();
+            
+            list.innerHTML = sorted.map(m => {
+                const cleanText = cleanSpecialText(m.text);
+                const avatar = m.user ? m.user[0] : '?';
+                
+                return `
+                    <div class="confession-card">
+                        <div class="confession-header">
+                            <div class="confession-avatar">${avatar}</div>
+                            <div class="confession-meta">
+                                <div class="confession-author">${m.user}</div>
+                                <div class="confession-time"><i class="far fa-clock mr-1"></i>${m.time}</div>
+                            </div>
+                            <div class="special-tag confession-tag"><i class="fas fa-heart mr-1"></i>CONFESSION</div>
+                        </div>
+                        <div class="confession-caption break-words">
+                            ${cleanText}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Memes render with voting
+        function renderMemes() {
+            const list = document.getElementById('memes-list');
+            const countEl = document.getElementById('meme-count');
+            if (!list || !countEl) return;
+            
+            const messages = Array.isArray(state.messages) ? state.messages : [];
+            const memes = messages.filter(m => isMeme(m.text));
+            
+            countEl.textContent = memes.length;
+            
+            if (memes.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">😂</div>
+                        <div class="empty-state-text">No memes yet</div>
+                        <div class="empty-state-subtext">Upload a meme using the button above</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort memes by score (best first)
+            const sorted = [...memes].sort((a, b) => {
+                const idA = getMessageId(a);
+                const idB = getMessageId(b);
+                const scoreA = getMemeScore(state.memeStats?.[idA]);
+                const scoreB = getMemeScore(state.memeStats?.[idB]);
+                return scoreB - scoreA;
+            });
+            
+            list.innerHTML = sorted.map(m => {
+                const media = extractMediaFromText(m.text);
+                const avatar = m.user ? m.user[0] : '?';
+                const messageId = getMessageId(m);
+                const userId = getMyAnonId();
+                const voteKey = `${messageId}_${userId}`;
+                const hasVoted = state.votes?.[voteKey];
+                const stats = state.memeStats?.[messageId] || { yay: 0, nay: 0 };
+                const score = getMemeScore(stats);
+                
+                return `
+                    <div class="meme-card">
+                        <div class="meme-header">
+                            <div class="meme-avatar">${avatar}</div>
+                            <div class="meme-meta">
+                                <div class="meme-author">${m.user}</div>
+                                <div class="meme-time"><i class="far fa-clock mr-1"></i>${m.time}</div>
+                            </div>
+                            <div class="special-tag meme-tag"><i class="fas fa-laugh-squint mr-1"></i>MEME</div>
+                        </div>
+                        <div class="meme-content">
+                            ${media ? (media.type === 'image' ? 
+                                `<img src="${media.data}" class="meme-image" onclick="openModal('${media.data}', 'image')">` :
+                                `<video src="${media.data}" controls class="meme-video"></video>`
+                            ) : ''}
+                            ${media && media.caption ? `<div class="meme-caption">${media.caption}</div>` : ''}
+                        </div>
+                        <div class="vote-container">
+                            <div class="vote-stats">
+                                <span class="vote-count"><i class="fas fa-heart text-[#ff6b6b]"></i> ${stats.yay || 0}</span>
+                                <span class="vote-count"><i class="fas fa-thumbs-down text-[#87f59b]"></i> ${stats.nay || 0}</span>
+                                <span class="vote-count"><i class="fas fa-star text-[#faa61a]"></i> ${score}</span>
+                            </div>
+                            <div style="display: flex; gap: 8px; margin-left: auto;">
+                                <button onclick="voteMeme('${messageId}', 'yay')" class="vote-btn yay ${hasVoted === 'yay' ? 'voted' : ''}" ${hasVoted ? 'disabled' : ''}>
+                                    <i class="fas fa-thumbs-up"></i> Yay
+                                </button>
+                                <button onclick="voteMeme('${messageId}', 'nay')" class="vote-btn nay ${hasVoted === 'nay' ? 'voted' : ''}" ${hasVoted ? 'disabled' : ''}>
+                                    <i class="fas fa-thumbs-down"></i> Nay
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // File upload handling
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File too large! Maximum size is 5MB');
+                return;
+            }
+            
+            selectedFile = file;
+            selectedFileType = file.type.startsWith('image/') ? 'image' : 'video';
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                selectedFilePreview = e.target.result;
+                const previewHtml = selectedFileType === 'image' ? 
+                    `<img src="${e.target.result}" class="upload-preview">` :
+                    `<video src="${e.target.result}" controls class="upload-preview"></video>`;
+                document.getElementById('upload-preview-container').innerHTML = previewHtml;
+            };
+            reader.readAsDataURL(file);
+            
+            document.getElementById('caption-container').classList.remove('hidden');
+        }
+
+        async function uploadMeme() {
+            if (!selectedFile) return;
+            
+            const caption = document.getElementById('meme-caption').value;
+            const user = myAnonLabel;
+            
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const base64Data = e.target.result;
+                
+                const messageText = createMemeText(selectedFileType, base64Data, caption);
+                
+                const userColumn = window.userColumn || 'username';
+                const textColumns = window.textColumns || ['body', 'content'];
+                
+                const insertObj = {};
+                insertObj[userColumn] = user;
+                
+                textColumns.forEach(col => {
+                    insertObj[col] = messageText;
+                });
+                
+                try {
+                    const { error } = await supabaseClient
+                        .from('messages')
+                        .insert([insertObj]);
+                    
+                    if (error) {
+                        console.error('Upload failed:', error);
+                        alert('Upload failed: ' + error.message);
+                    } else {
+                        cancelUpload();
+                        loadFromSupabase();
+                    }
+                } catch (err) {
+                    console.error('Upload error:', err);
+                    alert('Upload failed');
+                }
+            };
+            reader.readAsDataURL(selectedFile);
+        }
+
+        function cancelUpload() {
+            selectedFile = null;
+            selectedFileType = null;
+            selectedFilePreview = null;
+            document.getElementById('file-input').value = '';
+            document.getElementById('upload-preview-container').innerHTML = '';
+            document.getElementById('meme-caption').value = '';
+            document.getElementById('caption-container').classList.add('hidden');
+        }
+
+        // Modal functions
+        function openModal(src, type) {
+            const modal = document.getElementById('modal');
+            const modalImage = document.getElementById('modal-image');
+            const modalVideo = document.getElementById('modal-video');
+            
+            if (type === 'image') {
+                modalImage.src = src;
+                modalImage.style.display = 'block';
+                modalVideo.style.display = 'none';
+            } else {
+                modalVideo.src = src;
+                modalVideo.style.display = 'block';
+                modalImage.style.display = 'none';
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const modalVideo = document.getElementById('modal-video');
+            modal.classList.remove('active');
+            modalVideo.pause();
+        }
+
+        // Send chat message
+        async function sendChat(e) {
+            if (e.key !== 'Enter' || !e.target.value.trim()) return;
+            
+            const text = e.target.value.trim();
+            e.target.value = '';
+            const user = myAnonLabel;
+            
+            if (!state.messages) state.messages = defaultMessages.slice();
+            state.messages.push({ user, text, time: '' });
+            save();
+            
+            const currentView = document.querySelector('section:not(.hidden)')?.id?.replace('view-', '');
+            if (currentView === 'chat') renderChat();
+            else if (currentView === 'confessions') renderConfessions();
+            else if (currentView === 'memes') renderMemes();
+            
+            const userColumn = window.userColumn || 'username';
+            const textColumns = window.textColumns || ['body', 'content'];
+            
+            const insertObj = {};
+            insertObj[userColumn] = user;
+            
+            textColumns.forEach(col => {
+                insertObj[col] = text;
+            });
+            
+            try {
+                const { error } = await supabaseClient
+                    .from('messages')
+                    .insert([insertObj]);
+                
+                if (error) {
+                    console.error('Send failed:', error);
+                    setSupabaseStatus(`❌ ${error.message}`, false);
+                } else {
+                    setSupabaseStatus(`✅ Sent`, true);
+                }
+            } catch (err) {
+                console.warn('Send error:', err);
+            }
+        }
+
+        // Duel functions
+        let pair = [];
+        function renderDuel() {
+            const wrap = document.getElementById('duel-wrap');
+            if (!wrap) return;
+            
+            const profiles = Array.isArray(state.profiles) && state.profiles.length ? state.profiles : defaultProfiles;
+            pair = [...profiles].sort(() => 0.5 - Math.random()).slice(0, 2);
+            
+            wrap.innerHTML = pair.map((p, i) => `
+                <div onclick="vote(${i})" class="duel-card w-full md:w-auto">
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#5865f2] to-[#9b87f5] rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-lg" style="box-shadow: 0 0 20px #5865f2;">${p.name[0]}</div>
+                    <div class="text-xl font-black text-white uppercase mb-2 break-words">${p.name}</div>
+                    <div class="text-xs text-[#5865f2] mb-2">AURA POWER</div>
+                    <div class="aura-bar"><div class="aura-fill" style="width: ${p.elo}%"></div></div>
+                    <div class="text-xs text-gray-400 mt-2">${p.elo}%</div>
+                </div>
+                ${i === 0 ? '<div class="vs-divider w-full md:w-auto">VS</div>' : ''}
+            `).join('');
+        }
+
+        async function vote(idx) {
+            if (!pair.length || !state.profiles) return;
+            
+            const winner = state.profiles.find(p => p.name === pair[idx].name);
+            const loser = state.profiles.find(p => p.name === pair[idx === 0 ? 1 : 0].name);
+            
+            if (!winner || !loser) return;
+            
+            winner.elo = Math.min(100, (winner.elo || 0) + 5);
+            loser.elo = Math.max(1, (loser.elo || 0) - 5);
+            
+            save();
+            renderDuel();
+            
+            try {
+                await Promise.all([
+                    supabaseClient.from('profiles').update({ elo: winner.elo }).eq('name', winner.name),
+                    supabaseClient.from('profiles').update({ elo: loser.elo }).eq('name', loser.name)
+                ]);
+            } catch (err) {
+                console.warn('Profile update failed:', err);
+            }
+        }
+
+        // Leaderboard
+        function renderLeaderboard() {
+            const list = document.getElementById('rank-list');
+            if (!list) return;
+            
+            if (!state.profiles || state.profiles.length === 0) {
+                list.innerHTML = '<div class="lb-row"><span class="lb-name" style="color:#80848e">No players yet. Duel to add ranks.</span></div>';
+                return;
+            }
+            
+            const sorted = [...state.profiles].sort((a, b) => (b.elo || 0) - (a.elo || 0));
+            const rankClass = (i) => (i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '');
+            
+            list.innerHTML = sorted.map((p, i) => `
+                <div class="lb-row">
+                    <span class="lb-rank ${rankClass(i)}">#${i + 1}</span>
+                    <div class="lb-avatar">${(p.name || '?')[0].toUpperCase()}</div>
+                    <span class="lb-name">${p.name || 'Unknown'}</span>
+                    <span class="lb-elo">${Math.round(p.elo || 0)} AURA</span>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        window.onload = async function () {
+            await loadFromSupabase();
+            switchView('chat');
+        };
+
+        // Make functions globally available
+        window.vote = vote;
+        window.voteMeme = voteMeme;
+        window.handleFileSelect = handleFileSelect;
+        window.uploadMeme = uploadMeme;
+        window.cancelUpload = cancelUpload;
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+    </script>
+</body>
+</html>
